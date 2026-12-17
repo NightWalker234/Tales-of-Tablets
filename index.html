@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f5efe2" />
+  <meta name="description" content="Johnny Builds to Mars, an interactive storybook." />
+  <title>Johnny Builds to Mars</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <button class="brand" id="homeButton" aria-label="Go to the story shelf">
+        <span class="brand-mark" aria-hidden="true">JBM</span>
+        <span>Johnny <i>Builds to</i> Mars</span>
+      </button>
+      <div class="top-actions">
+        <button class="top-action-button sound-control" id="soundButton" aria-pressed="true" aria-label="Turn narration and sound off"><span id="soundLabel">Sound on</span></button>
+        <button class="top-action-button menu-button" id="menuButton" aria-label="Menu">Menu</button>
+        <button class="top-action-button guide-button" id="helpButton" aria-label="How to play">Guide</button>
+      </div>
+    </header>
+
+    <main id="storybook" aria-live="polite">
+      <section class="library-screen" id="coverScreen" aria-labelledby="libraryTitle">
+        <div class="library-header">
+          <div>
+            <p class="eyebrow">Story shelf</p>
+            <h1 id="libraryTitle">Johnny Builds<br /><em>to Mars.</em></h1>
+          </div>
+          <div class="pencil-note" aria-hidden="true"><span class="note-mark"></span><span>read<br />&amp; play</span></div>
+        </div>
+        <div class="book-shelf" aria-label="Story collection">
+          <article class="book-card book-card-active">
+            <div class="book-cover" aria-hidden="true">
+              <div class="book-scribble book-scribble-one"></div>
+              <div class="book-scribble book-scribble-two"></div>
+              <div class="book-moon"></div>
+              <div class="book-rocket"><span></span></div>
+              <div class="book-dog"><i></i><b></b></div>
+              <div class="book-title">Johnny<br /><strong>Builds to<br />Mars</strong></div>
+              <div class="book-stamp">A Parker<br />&amp; Pine book</div>
+            </div>
+            <div class="book-info">
+              <div class="book-info-top"><span class="book-tag">8 pages · interactive</span><span class="tiny-mark" aria-hidden="true"></span></div>
+              <h2>Johnny Builds to Mars</h2>
+              <p>Johnny sees a red planet, builds a rocket, and remembers one very important thing…</p>
+              <button class="primary-button start-button" id="startButton"><span>Open this book</span></button>
+            </div>
+          </article>
+          <article class="book-card book-card-coming">
+            <div class="empty-cover"><span class="future-mark pencil-mark" aria-hidden="true"></span><strong>Next story</strong><small>Something new is growing here.</small></div>
+            <div class="book-info"><span class="book-tag">coming soon</span><h2>More adventures</h2><p>This spot is saved for another story.</p></div>
+          </article>
+          <article class="book-card book-card-coming">
+            <div class="empty-cover empty-cover-pale"><span class="future-mark spark-mark" aria-hidden="true"></span><strong>Your shelf</strong><small>A future story will live here.</small></div>
+            <div class="book-info"><span class="book-tag">coming soon</span><h2>Keep exploring</h2><p>New worlds will appear as the library grows.</p></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="reader hidden" id="reader" aria-label="Story reader">
+        <div class="reader-topline">
+          <button class="library-button" id="libraryButton" aria-label="Back to the story library"><span aria-hidden="true">Back</span> Library</button>
+          <div class="story-meta"><span class="chapter-dot" id="chapterDot"></span><span id="chapterLabel">Night watch</span></div>
+          <div class="page-count" id="pageCount">1 / 8</div>
+        </div>
+        <div class="page-progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+        <article class="story-page" id="storyPage">
+          <div class="page-art" id="pageArt"></div>
+          <div class="page-copy">
+            <p class="page-kicker" id="pageKicker"></p>
+            <h2 id="pageTitle"></h2>
+            <p class="story-text" id="storyText"></p>
+            <div class="narration-status" id="narrationStatus" role="status" aria-live="polite"><span class="status-mark" aria-hidden="true"></span> The story is reading itself aloud.</div>
+          </div>
+          <div class="interaction-card" id="interactionCard"></div>
+        </article>
+
+        <nav class="page-nav" aria-label="Story pages">
+          <button class="nav-button" id="prevButton" aria-label="Previous page"><span>Back</span></button>
+          <div class="page-dots" id="pageDots" aria-label="Choose a page"></div>
+          <button class="nav-button next" id="nextButton" aria-label="Next page"><span>Next</span></button>
+        </nav>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal hidden" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="modal-card">
+      <button class="modal-close" id="closeHelp" aria-label="Close help">Close</button>
+      <p class="eyebrow">Tiny explorer guide</p>
+      <h2 id="helpTitle">Every page has a secret move.</h2>
+      <div class="guide-grid">
+        <div><span class="guide-icon tap-icon" aria-hidden="true"></span><p><strong>Tap</strong><br />Make clouds drift and buttons pop.</p></div>
+        <div><span class="guide-icon drag-icon" aria-hidden="true"></span><p><strong>Drag</strong><br />Move the right pieces into place.</p></div>
+        <div><span class="guide-icon hold-icon" aria-hidden="true"></span><p><strong>Hold</strong><br />Keep your finger down to launch.</p></div>
+        <div><span class="guide-icon draw-icon" aria-hidden="true"></span><p><strong>Draw</strong><br />Leave a bright path in the sky.</p></div>
+      </div>
+      <p class="modal-note">The story reads each page aloud automatically. Your little choices help Johnny reach Mars. That feeling of making it yourself is called the <strong>IKEA effect</strong>.</p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
